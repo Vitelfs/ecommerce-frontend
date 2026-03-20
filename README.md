@@ -1,21 +1,67 @@
-# React + TypeScript + Vite + shadcn/ui
+# E-commerce Frontend
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+Web client for the e-commerce platform: product discovery, cart, checkout flows, and account-related UI will live here. It consumes the project’s backend API (configure the base URL when the API layer is wired in).
 
-## Adding components
+## Stack
 
-To add components to your app, run the following command:
+- **React 19** with **TypeScript**
+- **Vite 7** for dev server and production builds
+- **React Router** for client-side routing
+- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **shadcn/ui**-style components (Radix UI, `class-variance-authority`, `tailwind-merge`)
+- **Geist** variable font
+
+## Prerequisites
+
+- **Node.js** (LTS recommended)
+- **npm** (or your preferred package manager)
+
+## Getting started
 
 ```bash
-npx shadcn@latest add button
+cd frontend
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `src/components` directory.
+Open the URL printed in the terminal (default Vite port is **5173**).
 
-## Using components
+## Scripts
 
-To use the components in your app, import them as follows:
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the dev server with HMR        |
+| `npm run build`   | Typecheck and build for production   |
+| `npm run preview` | Serve the production build locally   |
+| `npm run lint`    | Run ESLint                           |
+| `npm run format`  | Format `*.ts` / `*.tsx` with Prettier |
+| `npm run typecheck` | Run TypeScript without emitting    |
 
-```tsx
-import { Button } from "@/components/ui/button"
+## Project layout
+
 ```
+src/
+  App.tsx              # Route definitions
+  main.tsx             # App bootstrap (providers, router)
+  index.css            # Global styles & Tailwind entry
+  pages/               # Route-level screens
+  components/          # Shared UI (layout, logo, theme, etc.)
+  components/ui/       # Primitives (e.g. shadcn-style button)
+  lib/                 # Utilities (`cn`, helpers)
+```
+
+Static assets served from the site root (e.g. logos) go in **`public/`**.
+
+Path alias **`@/`** maps to **`src/`** (see `vite.config.ts`).
+
+## Production build
+
+```bash
+npm run build
+```
+
+Output is written to **`dist/`**. Deploy that folder to your static host or reverse-proxy it behind your API gateway.
+
+---
+
+Part of the monorepo e-commerce project; pair this app with the backend service for full functionality.
